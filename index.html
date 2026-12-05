@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El mundo de Mía</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Sansita+Swashed:wght@600;800&display=swap">
+<style>
+:root{
+  --paper:#fffafb; --blush:#fde6ee; --sky:#d6e8f5; --mint:#d3e5df;
+  --butter:#fdf0c2; --peach:#fde3d0; --card:#fffafb;
+  --ink:#5a2a2e; --ink-soft:#8a4a55; --pink:#f8bfd2; --berry:#b3355f;
+  --line:#f3cfdb; --chk-a:#fffafb; --chk-b:#fdd9e5;
+  --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Caveat","Segoe Print",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.15;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:62rem;margin-inline:auto;padding-inline:1.25rem}
+.label{font-family:var(--f-display);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--berry);font-weight:500}
+.hand{font-family:var(--f-hand);font-size:1.45rem;line-height:1.25;color:var(--berry);font-weight:700}
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px dashed var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:1rem;padding-block:.6rem}
+.nav b{font-family:var(--f-display);font-weight:600;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase;white-space:nowrap;color:var(--berry)}
+.nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav a{display:block;text-decoration:none;font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:99px;white-space:nowrap}
+.nav a:hover{background:var(--blush)}
+.hero{background:repeating-linear-gradient(90deg,var(--chk-a) 0 22px,var(--chk-b) 22px 44px);padding-block:3.5rem 5rem}
+.hero .wrap{display:grid;place-items:center;text-align:center;min-height:22rem;align-content:center;gap:1rem}
+.hero .kicker{background:var(--card);border:2px solid var(--ink);border-radius:99px;padding:.25rem .9rem;font-family:var(--f-display);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-family:"Sansita Swashed","Lobster","Pacifico",cursive;font-size:clamp(2.8rem,12vw,6rem);font-weight:800;color:var(--ink);background:var(--paper);padding:.15em .5em .2em;border-radius:2rem;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--pink)}
+.hero h1 small{display:block;font-size:.4em;font-weight:600;color:var(--ink-soft)}
+.hero p.lead{max-width:30rem;background:var(--paper);padding:.6rem 1rem;border-radius:1rem}
+.sec{position:relative;padding-block:3.5rem 4rem;background:var(--bg)}
+.sec>.wrap>header{display:grid;gap:.4rem;margin-bottom:2rem;max-width:40rem}
+.sec h2{font-size:clamp(1.9rem,6vw,2.9rem)}
+.s-paper{--bg:var(--paper)} .s-blush{--bg:var(--blush)} .s-sky{--bg:var(--sky)} .s-mint{--bg:var(--mint)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:1.4rem;padding:1.25rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card h3{font-size:1.25rem;margin-bottom:.4rem}
+.card p+p{margin-top:.6rem}
+.intro{display:grid;gap:1.5rem;grid-template-columns:1fr;align-items:start}
+@media(min-width:46rem){.intro{grid-template-columns:16rem 1fr}}
+.polaroid{background:var(--card);border:2px solid var(--ink);padding:.6rem .6rem 1rem;transform:rotate(-3deg);max-width:16rem}
+.polaroid .ph{aspect-ratio:4/5}
+.ph{width:100%;border-radius:.6rem;display:grid;place-items:center;text-align:center;padding:.75rem;font-family:var(--f-display);font-size:.85rem;letter-spacing:.06em;color:var(--ink-soft);background:repeating-linear-gradient(45deg,var(--blush) 0 12px,var(--paper) 12px 24px);border:2px dashed var(--ink-soft)}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{background:var(--blush);border:2px solid var(--ink);border-radius:99px;padding:.2rem .8rem;font-weight:700;font-size:.9rem}
+.gallery{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));margin-top:1rem}
+.gallery figure{margin:0;background:var(--card);border:2px solid var(--ink);border-radius:.5rem;padding:.5rem .5rem .6rem}
+.gallery figure:nth-child(odd){transform:rotate(-1.5deg)}
+.gallery figure:nth-child(even){transform:rotate(1.5deg)}
+.gallery .ph{aspect-ratio:3/4}
+.gallery figcaption{font-family:var(--f-hand);font-size:1.3rem;line-height:1.2;color:var(--berry);text-align:center;margin-top:.4rem;font-weight:700}
+.menu{padding-block:3rem 4rem;background:var(--paper)}
+.tiles{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.tile{display:grid;gap:.35rem;align-content:start;text-decoration:none;background:var(--bg,var(--blush));border:2px solid var(--ink);border-radius:1.4rem;padding:1.15rem 1.25rem 1.25rem;box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.tile:hover,.tile:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.tile:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.tile b{font-family:var(--f-display);font-weight:500;font-size:1.35rem;line-height:1.15}
+.tile span{font-size:.95rem;color:var(--ink-soft)}
+.tile i{font-style:normal;font-family:var(--f-display);color:var(--berry);font-size:1.3rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;margin-top:2.5rem;padding-top:1.5rem;border-top:2px dashed var(--line)}
+.btn{display:inline-block;text-decoration:none;font-family:var(--f-display);font-weight:500;background:var(--card);border:2px solid var(--ink);border-radius:99px;padding:.55rem 1.2rem;box-shadow:3px 3px 0 var(--ink)}
+.btn-main{background:var(--pink);color:#3a1522}
+.btn:hover{transform:translate(-1px,-1px)}
+footer{background:var(--blush);padding-block:2.5rem 3rem;text-align:center}
+footer b{font-family:var(--f-display);letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+#presentacion{--bg:#fff6ea;--acc:#ffd2a1}
+#caracterizacion{--bg:#fde6ee;--acc:#f8bfd2}
+#evaluacion{--bg:#d6e8f5;--acc:#9ccbea}
+#planificacion{--bg:#e6f1cd;--acc:#bfe07a}
+#reflexion{--bg:#ffeccf;--acc:#ffbf69}
+#bibliografia{--bg:#efeae3;--acc:#cfc4b4}
+.sec h2::after{content:"";display:block;width:4rem;height:.55rem;margin-top:.7rem;border-radius:99px;background:var(--acc,var(--pink));border:2px solid var(--ink)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <b>El mundo de Mía</b>
+    <ul>
+      <li><a href="#presentacion">Presentación</a></li>
+      <li><a href="#caracterizacion">Caracterización</a></li>
+      <li><a href="#evaluacion">Evaluación</a></li>
+      <li><a href="#planificacion">Planificación</a></li>
+      <li><a href="#reflexion">Reflexión</a></li>
+      <li><a href="#bibliografia">Bibliografía</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Proyecto educativo</span>
+    <h1>El mundo de Mía <small>Portafolio de caso</small></h1>
+    <p class="lead">Un recorrido por la presentación, caracterización, evaluación y planificación del caso.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="presentacion" class="sec">
+  <div class="wrap">
+    <header>
+      <span class="label">01 · Presentación</span>
+      <h2>Quién es Mía</h2>
+    </header>
+    <div class="intro">
+      <div class="polaroid">
+        <div class="ph">Foto de Mía</div>
+        <p class="hand">Mía</p>
+      </div>
+      <div class="card">
+        <h3>Datos generales</h3>
+        <p>Escribe aquí la presentación del caso.</p>
+        <div class="facts">
+          <span class="chip">Edad: __</span>
+          <span class="chip">Curso: __</span>
+          <span class="chip">Nivel: __</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="caracterizacion" class="sec">
+  <div class="wrap">
+    <header>
+      <span class="label">02 · Caracterización</span>
+      <h2>Contexto y necesidades</h2>
+    </header>
+    <div class="grid">
+      <div class="card"><h3>Contexto familiar</h3><p>Texto aquí.</p></div>
+      <div class="card"><h3>Contexto escolar</h3><p>Texto aquí.</p></div>
+      <div class="card"><h3>Intereses</h3><p>Texto aquí.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="evaluacion" class="sec">
+  <div class="wrap">
+    <header>
+      <span class="label">03 · Evaluación</span>
+      <h2>Niveles de desempeño</h2>
+    </header>
+    <div class="card">
+      <p><span class="chip">Logrado</span> <span class="chip">Medianamente logrado</span> <span class="chip">Por lograr</span></p>
+      <p>Describe aquí los instrumentos y resultados.</p>
+    </div>
+  </div>
+</section>
+
+<section id="planificacion" class="sec">
+  <div class="wrap">
+    <header>
+      <span class="label">04 · Planificación</span>
+      <h2>Plan de apoyo</h2>
+    </header>
+    <div class="grid">
+      <div class="card"><h3>Objetivo</h3><p>Texto aquí.</p></div>
+      <div class="card"><h3>Fases</h3><p>Texto aquí.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reflexion" class="sec">
+  <div class="wrap">
+    <header>
+      <span class="label">05 · Reflexión</span>
+      <h2>Aprendizajes del proceso</h2>
+    </header>
+    <div class="card"><p>Escribe aquí la reflexión final.</p></div>
+    <div class="pager">
+      <a class="btn" href="#presentacion">Volver al inicio</a>
+      <a class="btn btn-main" href="#bibliografia">Ver bibliografía</a>
+    </div>
+  </div>
+</section>
+
+<section id="bibliografia" class="sec">
+  <div class="wrap">
+    <header>
+      <span class="label">06 · Bibliografía</span>
+      <h2>Referencias</h2>
+    </header>
+    <div class="card">
+      <p>Agrega aquí las referencias en formato APA.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>El mundo de Mía</b>
+    <p>Proyecto educativo · 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
